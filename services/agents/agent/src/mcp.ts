@@ -17,17 +17,28 @@ export interface McpDeps {
   page?: LinkFor;
 }
 
+export const MCP_VERSION = '1.0.0';
+
+/** The two tools, described for one set of docs. buildMcpServer registers them and the MCP Server Card publishes them. */
+export const mcpTools = (name: string) => ({
+  search_docs:
+    `Full-text search of the ${name} documentation. Returns matching sections with an excerpt, the page ` +
+    'title, the section, the file and a link. Use it to find what the docs say before answering.',
+  ask_help_center:
+    `Ask the ${name} help center a question. Returns the best matching passages, numbered, with their ` +
+    'sources and links. Answer the user from these passages and cite them as [n].',
+});
+
 const text = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
 
 export function buildMcpServer(deps: McpDeps): McpServer {
-  const server = new McpServer({ name: `helpdock: ${deps.name}`, title: `Helpdock MCP: ${deps.name}`, version: '1.0.0' });
+  const server = new McpServer({ name: `helpdock: ${deps.name}`, title: `Helpdock MCP: ${deps.name}`, version: MCP_VERSION });
+  const tools = mcpTools(deps.name);
 
   server.registerTool(
     'search_docs',
     {
-      description:
-        `Full-text search of the ${deps.name} documentation. Returns matching sections with an excerpt, the page ` +
-        'title, the section, the file and a link. Use it to find what the docs say before answering.',
+      description: tools.search_docs,
       inputSchema: { query: z.string().min(1).max(500), limit: z.number().int().min(1).max(20).optional() },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -41,9 +52,7 @@ export function buildMcpServer(deps: McpDeps): McpServer {
   server.registerTool(
     'ask_help_center',
     {
-      description:
-        `Ask the ${deps.name} help center a question. Returns the best matching passages, numbered, with their ` +
-        'sources and links. Answer the user from these passages and cite them as [n].',
+      description: tools.ask_help_center,
       inputSchema: { question: z.string().min(1).max(500) },
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
