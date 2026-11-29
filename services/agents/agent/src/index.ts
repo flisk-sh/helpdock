@@ -8,6 +8,7 @@ import { docPriority, githubAnchor, htmlToMarkdown, normalizeMarkdown, parseRepo
 import { clientIp, isAdmin, parseProxyMode, RateLimiter, readCorsHeaders, securityHeaders } from './guard';
 import { localizeLinks, pageHref } from './links';
 import { handleMcp } from './mcp';
+import { SERVER_CARD_PATHS, serverCardJson } from './server-card';
 import { BusyError, IndexNotReady, leadOf, RepoCache, type RepoEntry, repoLink } from './repos';
 import { seedPages } from './seed-docs.generated';
 import type { Checkpoint, DocStore, SessionStore } from './store';
@@ -278,7 +279,7 @@ function repoPage(ref: RepoRef): string {
 // The day this server started, for sitemap.xml's lastmod.
 const STARTED_ON = new Date().toISOString().slice(0, 10);
 
-/** robots.txt, sitemap.xml, llms.txt, the manifest, security.txt and the icons; false when the path is none of them. */
+/** robots.txt, sitemap.xml, llms.txt, the MCP Server Card, the manifest, security.txt and the icons; false when the path is none of them. */
 function serveSiteFile(req: IncomingMessage, res: ServerResponse, pathname: string): boolean {
   if (req.method !== 'GET' && req.method !== 'HEAD') return false;
   const base = siteUrl(req).replace(/\/$/, '');
@@ -289,6 +290,8 @@ function serveSiteFile(req: IncomingMessage, res: ServerResponse, pathname: stri
     '/llms.txt': ['text/plain; charset=utf-8', () => llmsTxt(base, REPOS ? EXAMPLE_REPOS : [])],
     '/site.webmanifest': ['application/manifest+json', () => webManifest()],
     '/.well-known/security.txt': ['text/plain; charset=utf-8', () => securityTxt(base)],
+    // The card of the root /mcp, so an agent finds the MCP server from /.well-known without being told.
+    ...Object.fromEntries(SERVER_CARD_PATHS.map((p): [string, [string, () => string]] => [p, ['application/json; charset=utf-8', () => serverCardJson(base, rootWorkspace.label)]])),
   };
   const video = VIDEO[pathname.slice(1)];
   if (video) {
