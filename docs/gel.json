@@ -14,7 +14,7 @@
     "release-integrity": "block",
     "tests-with-change": "block"
   },
-  "status": "active",
+  "status": "experimental",
   "owner": "@odykyi",
   "north_star": {
     "metric": "seconds from flisk up to the first answer with a source",
