@@ -14,6 +14,8 @@
     "release-integrity": "block",
     "tests-with-change": "block"
   },
+  "status": "active",
+  "owner": "@odykyi",
   "north_star": {
     "metric": "seconds from flisk up to the first answer with a source",
     "baseline": "first measured run, 2026-11-17",
