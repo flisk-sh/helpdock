@@ -1,7 +1,7 @@
 // helpdock.flisk.si while Render's free hours are used up: show a short plain page (503 + Retry-After, so search
 // engines keep the address) instead of Render's bare "This service has been suspended." /mcp and /answer get a JSON
 // 503, so tools see a clear error rather than a web page. To bring Helpdock back, see paused/README.md.
-export const BACK_ON = "1 December 2026";
+export const BACK_ON = "1 January 2027";
 export const TARGET = "https://flisk.sh/";
 const PAGE = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +10,7 @@ const PAGE = `<!doctype html>
 <body><main><h1>Helpdock is resting until ${BACK_ON}</h1>
 <p>Helpdock turns any GitHub repo's docs into a help center. It is paused for now, and it comes back on ${BACK_ON}.</p>
 <p><a class="b" href="${TARGET}">See what Flisk does</a></p></main><script src="https://flisk.si/assets/bar.js" data-product="Helpdock" data-icon="helpdock" data-accent="#0d7a62" data-text="Turn any GitHub repo's docs into a help center." defer></script></body></html>`;
-const RETRY_AFTER = "Tue, 01 Dec 2026 00:00:00 GMT";
+const RETRY_AFTER = "Fri, 01 Jan 2027 00:00:00 GMT";
 
 const BASELINE = {
 	"x-content-type-options": "nosniff",

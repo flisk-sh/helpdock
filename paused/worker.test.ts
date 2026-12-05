@@ -9,7 +9,7 @@ describe("paused Helpdock", () => {
 		for (const path of ["/", "/flisk-sh/flisk/tree/main/docs/", "/docs"]) {
 			const res = await call(path);
 			expect(res.status).toBe(503);
-			expect(res.headers.get("retry-after")).toContain("01 Dec 2026");
+			expect(res.headers.get("retry-after")).toContain("01 Jan 2027");
 			expect(res.headers.get("content-type")).toContain("text/html");
 			const html = await res.text();
 			expect(html).toContain(`<h1>Helpdock is resting until ${BACK_ON}</h1>`);
@@ -23,7 +23,7 @@ describe("paused Helpdock", () => {
 		for (const path of ["/mcp", "/answer"]) {
 			const res = await call(path, "POST");
 			expect(res.status).toBe(503);
-			expect(res.headers.get("retry-after")).toContain("01 Dec 2026");
+			expect(res.headers.get("retry-after")).toContain("01 Jan 2027");
 			expect(res.headers.get("content-type")).toContain("application/json");
 			expect((await res.json()).error).toBe(`Helpdock is paused until ${BACK_ON}.`);
 		}
