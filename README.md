@@ -6,7 +6,7 @@
 https://github.com/vercel/next.js  →  https://helpdock.flisk.si/vercel/next.js
 ```
 
-[![How Helpdock works: replace github.com with helpdock.flisk.si, browse the docs, get answers quoted from the exact page, and add the docs to your AI over MCP](docs/demo.gif)](https://helpdock.flisk.si)
+[**How Helpdock works:** replace github.com with helpdock.flisk.si, browse the docs, get answers quoted from the exact page, and add the docs to your AI over MCP →](https://helpdock.flisk.si)
 
 - **A help center for any public repo.** Ask in your own words; answers are passages quoted from the docs (whole paragraphs and code blocks, not fragments), each linked to its file and heading on GitHub. Every page is browsable.
 - **An MCP server per repo.** `https://helpdock.flisk.si/owner/repo/mcp` gives Claude, ChatGPT, Cursor or Codex that repo's docs: `search_docs` and `ask_help_center`, read-only, no key.
