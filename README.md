@@ -14,11 +14,11 @@ https://github.com/vercel/next.js  →  https://helpdock.flisk.si/vercel/next.js
 - **No signup, no database, no API key.** The URL is the state. A repo is read on its first visit (one GitHub API call lists it, the Markdown is fetched in parallel; GitHub's archive is the fallback when the API limit is used up), listed again when its branch moves: a visit checks the head commit with `git ls-remote` at most every three minutes (not an API call), so a push shows within minutes. Opening a repo costs almost no memory: the table of contents is a list of file paths and every page is fetched from GitHub when you open it. The SQLite full-text index is built for a repository only when someone asks it a question (a few seconds) and dropped after ten idle minutes. An optional `GITHUB_TOKEN` (read-only, public repositories) raises GitHub's limit from 60 to 5000 calls an hour.
 - **A folder of a repository, too.** Paste a GitHub folder link and only that folder opens: `helpdock.flisk.si/hashicorp/web-unified-docs/tree/main/content/terraform/v1.17.x/docs` is the Terraform docs, with the same MCP server at its `/mcp`.
 - **Markdown, MDX and reStructuredText.** Django's docs (`docs/*.txt`) and any Sphinx `.rst` are converted to Markdown first: titles, code blocks, notes, signatures and cross-references. HashiCorp's MDX callouts and Docusaurus-style MDX work too.
-- **Or your own docs.** Without `HELPDOCK_REPOS`, `/` is a help center for your own Markdown (`seed-docs/`, `POST /docs`), on SQLite or your own Postgres. Built and run with [Flisk](https://github.com/flisk-sh/flisk).
+- **Or your own docs.** Without `HELPDOCK_REPOS`, `/` is a help center for your own Markdown (`seed-docs/`, `POST /docs`), on SQLite or your own Postgres. Built and run with [Flisk](https://github.com/flisk-sh/flisk-cli).
 
 ## Run it
 
-Needs Docker, Tilt and the [Flisk CLI](https://github.com/flisk-sh/flisk).
+Needs Docker, Tilt and the [Flisk CLI](https://github.com/flisk-sh/flisk-cli).
 
 ```bash
 git clone https://github.com/flisk-sh/helpdock.git
@@ -92,7 +92,7 @@ Settings: `HELPDOCK_DOCS_DIR`, `HELPDOCK_REPOS`, `HELPDOCK_PREWARM`, `HELPDOCK_R
 _Helpdock started from the Flisk agent-stack template. Its notes follow._
 
 
-[![Uses Flisk CLI](https://img.shields.io/badge/Uses-Flisk%20CLI-blue?style=flat-square&logo=github)](https://github.com/flisk-sh/flisk)
+[![Uses Flisk CLI](https://img.shields.io/badge/Uses-Flisk%20CLI-blue?style=flat-square&logo=github)](https://github.com/flisk-sh/flisk-cli)
 
 Starter landscape for AI agents on Flisk: a Bun agent resource, an MCP tool server, Postgres, and NATS.
 
@@ -101,7 +101,7 @@ Starter landscape for AI agents on Flisk: a Bun agent resource, an MCP tool serv
 - Docker running
 - Tilt installed
 - Bun installed
-- [Flisk CLI](https://github.com/flisk-sh/flisk)
+- [Flisk CLI](https://github.com/flisk-sh/flisk-cli)
 
 ## Quick start
 
@@ -152,6 +152,6 @@ flisk resource my-agent --type agent --stack agents --durability files
 flisk resource my-tools --type mcp --stack agents
 ```
 
-See [flisk](https://github.com/flisk-sh/flisk) and the website [llms.txt](https://flisk.sh/llms.txt) for the full contract.
+See [flisk](https://github.com/flisk-sh/flisk-cli) and the website [llms.txt](https://flisk.sh/llms.txt) for the full contract.
 
 The film on the landing page and above is made by [`video/`](video/): `bun video/shots.ts` takes screenshots of the live site, `bun video/render.ts` films them in headless Chrome (needs Chrome and ffmpeg). Scenes are in `video/film.json`.
