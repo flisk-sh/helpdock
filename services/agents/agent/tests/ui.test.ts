@@ -86,3 +86,10 @@ describe('the shared Flisk header', () => {
     }
   });
 });
+
+describe('the landing page links', () => {
+  it('points at flisk-cli, not the disabled flisk repository', () => {
+    expect(landingPage).toContain('href="https://github.com/flisk-sh/flisk-cli"');
+    expect(landingPage).not.toMatch(/github\.com\/flisk-sh\/flisk(?![-\w])/);
+  });
+});
