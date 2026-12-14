@@ -336,7 +336,7 @@ ${head(SITE_BASE, { path: '', title: `${SITE.name}: ${SITE.tagline}`, descriptio
     <div><b>Reads the repo</b><span>The public archive from GitHub, Markdown and MDX only, translations and tooling skipped.</span></div>
     <div><b>Indexes it in seconds</b><span>SQLite full-text search with stemming and ranking. No vector database, no embeddings.</span></div>
     <div><b>Keeps nothing about you</b><span>The URL is the state. Indexes are rebuilt from GitHub every six hours.</span></div>
-    <div><b>Runs anywhere</b><span>Open source, built and run with <a href="https://github.com/flisk-sh/flisk">Flisk</a>. Point it at your own docs with <span class="mono">flisk up</span>.</span></div>
+    <div><b>Runs anywhere</b><span>Open source, built and run with <a href="https://github.com/flisk-sh/flisk-cli">Flisk</a>. Point it at your own docs with <span class="mono">flisk up</span>.</span></div>
   </section>
   <footer class="foot"><span>Helpdock · <a href="https://github.com/flisk-sh/helpdock">flisk-sh/helpdock</a> · MIT</span><span>Public repositories only. Not affiliated with GitHub.</span><span class="badge"><a href="https://devhunt.org/tool/helpdock" target="_blank" rel="noopener" title="Helpdock on DevHunt"><img src="https://devhunt.org/badge/helpdock.svg" alt="Helpdock - Featured on DevHunt" width="220" height="54" loading="lazy"></a></span></footer>
 </div>
