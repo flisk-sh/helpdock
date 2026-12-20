@@ -14,13 +14,13 @@ COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /build
 
 COPY services/agents/agent/package.json services/agents/agent/bun.lock agent/
-RUN cd agent && bun install --frozen-lockfile --production
+RUN cd agent && bun install --ignore-scripts --frozen-lockfile --production
 COPY services/agents/agent/src agent/src
 # Bun runs the TypeScript as is. No bundle: `bun build` would fix process.env.NODE_ENV at build time.
 COPY services/agents/agent/tsconfig.json agent/
 
 COPY services/agents/agent-migrator/package.json services/agents/agent-migrator/bun.lock migrator/
-RUN cd migrator && bun install --frozen-lockfile
+RUN cd migrator && bun install --ignore-scripts --frozen-lockfile
 COPY services/agents/agent-migrator/prisma migrator/prisma
 COPY services/agents/agent-migrator/prisma.config.ts migrator/
 
