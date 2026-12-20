@@ -20,6 +20,7 @@ jobs:
       url: https://helpdock.flisk.si
       directory: paused
       checks: '/ 503'
+      test: bun test paused
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
