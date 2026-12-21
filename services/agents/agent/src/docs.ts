@@ -333,7 +333,7 @@ export function summarize(body: string, max = 160): string {
       .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
       .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // a linked badge ([![](badge.svg)](url)) leaves nothing, not "[](url)"
       .replace(/\[([^\]]+)\]\[[^\]]*\]/g, '$1')
-      .replace(/<[^>]+>/g, '')
+      .split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("")
       .replace(/[`*_]/g, '')
       .replace(/\s+/g, ' ')
       .trim();
@@ -414,7 +414,7 @@ export function headingAsks(section: string, question: string): number {
 export function aboutFromReadme(html: string, name: string): string {
   const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? '';
   const text = h1
-    .replace(/<[^>]+>/g, '')
+    .split("<").map((part, i) => (!i ? part : /^[\s\d=-]/.test(part) ? "<" + part : part.slice(part.indexOf(">") + 1))).join("")
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
