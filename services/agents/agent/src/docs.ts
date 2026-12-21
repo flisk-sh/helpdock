@@ -127,7 +127,7 @@ export function cleanSnippet(snippet: string): string {
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\s+/g, ' ')
     .replace(/·(\s*·)+/g, '·')
-    .replace(/^(\s*·\s*)+|(\s*·\s*)+$/g, '')
+    .replace(/^[\s·]+|[\s·]+$/g, '')
     .trim();
 }
 
