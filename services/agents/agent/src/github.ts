@@ -253,6 +253,19 @@ const HTML_TAGS =
   'a|abbr|b|blockquote|br|center|code|dd|del|details|div|dl|dt|em|figcaption|figure|h[1-6]|hr|i|img|ins|kbd|li|mark|ol|p|picture|pre|q|s|samp|small|source|span|strong|sub|summary|sup|table|tbody|td|tfoot|th|thead|tr|u|ul|video';
 const TAG = new RegExp(`<\\/?(?:${HTML_TAGS})(?:\\s[^<>]*)?\\/?>`, 'gi');
 
+/** `body` without its HTML comments. An unclosed one stays. One pass: a lazy regex rescans the rest for every unclosed `<!--`. */
+export function dropComments(body: string): string {
+  let out = '';
+  let at = 0;
+  for (;;) {
+    const open = body.indexOf('<!--', at);
+    const close = open < 0 ? -1 : body.indexOf('-->', open + 4);
+    if (close < 0) return out + body.slice(at);
+    out += body.slice(at, open);
+    at = close + 3;
+  }
+}
+
 /**
  * HTML inside Markdown (README badges, tables of image links, <details>) as text, for the search index and for the
  * text an AI is handed (display keeps the HTML and renders it with md2html): comments dropped, an image becomes
@@ -262,7 +275,7 @@ const TAG = new RegExp(`<\\/?(?:${HTML_TAGS})(?:\\s[^<>]*)?\\/?>`, 'gi');
 export function htmlToMarkdown(body: string): string {
   const out: string[] = [];
   let inFence = false;
-  for (const line of body.replace(/<!--[\s\S]*?-->/g, '').split('\n')) {
+  for (const line of dropComments(body).split('\n')) {
     if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
     if (inFence || !/<\/?[a-z]/i.test(line)) {
       out.push(line);
@@ -274,7 +287,7 @@ export function htmlToMarkdown(body: string): string {
         i % 2 === 1
           ? part
           : part
-              .replace(/<img\b[^>]*?\balt="([^"]*)"[^>]*>/gi, (_, alt: string) => (alt ? `${alt} · ` : ''))
+              .replace(/<img\b[^<>]*?\balt="([^"]*)"[^>]*>/gi, (_, alt: string) => (alt ? `${alt} · ` : ''))
               .replace(/<br\s*\/?>/gi, '\n')
               .replace(/<\/t[dh]>\s*<t[dh]\b[^>]*>/gi, ' · ')
               .replace(/<\/tr>/gi, '\n')
@@ -284,8 +297,8 @@ export function htmlToMarkdown(body: string): string {
     out.push(
       ...text.split('\n').map((l) =>
         l
+          .replace(/\s{2,}/g, ' ') // first: the patterns below are slow on long runs of spaces
           .replace(/(\s*·\s*){2,}/g, ' · ')
-          .replace(/\s{2,}/g, ' ')
           .replace(/^\s*·\s*|\s*·\s*$/g, '')
           .trimEnd(),
       ),

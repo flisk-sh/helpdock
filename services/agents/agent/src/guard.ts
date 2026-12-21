@@ -62,7 +62,7 @@ export function clientIp(
 /** Whether `authorization` is `Bearer <token>`. Compares digests, so the check takes the same time for any guess. */
 export function isAdmin(authorization: string | undefined, token: string | undefined): boolean {
   if (!token) return false;
-  const match = /^Bearer\s+(.+)$/i.exec(authorization ?? '');
+  const match = /^Bearer\s+(\S.*)$/i.exec(authorization ?? '');
   if (!match) return false;
   const digest = (s: string) => createHash('sha256').update(s).digest();
   return timingSafeEqual(digest(match[1].trim()), digest(token));
