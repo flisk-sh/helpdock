@@ -70,7 +70,7 @@ export function isAdmin(authorization: string | undefined, token: string | undef
 
 /** The sha256 source of an inline script, for a Content-Security-Policy that allows exactly that script. */
 export function scriptHash(html: string): string {
-  const script = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
+  const script = /<script>([\s\S]*?)<\/script\b[^>]*>/.exec(html)?.[1] ?? '';
   return `'sha256-${createHash('sha256').update(script).digest('base64')}'`;
 }
 
