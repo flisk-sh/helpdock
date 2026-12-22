@@ -3,6 +3,8 @@ import { scriptHash, securityHeaders } from '../src/guard';
 import { ASSET_FILES, docsTitle, head, ICONS, robotsTxt, SITE, sitemapXml } from '../src/seo';
 import { centerPage, centerPageFor, indexable, landingPage } from '../src/ui';
 import { VIDEO } from '../src/video.generated';
+import { ASSETS } from '../src/assets.generated';
+import { ICONS as DELIVERED } from '../src/icons.generated';
 
 const attr = (html: string, re: RegExp) => html.match(re)?.[1];
 
@@ -95,5 +97,13 @@ describe('docsTitle', () => {
     expect(docsTitle('flisk-sh/flisk › docs')).toBe('flisk-sh/flisk › docs');
     expect(docsTitle('hashicorp/terraform › website/docs')).toBe('hashicorp/terraform › website/docs');
     expect(docsTitle('o/r › guides')).toBe('o/r › guides docs');
+  });
+});
+
+describe('icons', () => {
+  it('serves the icon files that flisk-sh/flisk-emoji delivers, and no others', () => {
+    const { 'og.png': _share, ...icons } = ASSETS;
+    expect(icons).toEqual(DELIVERED);
+    expect(Object.keys(DELIVERED).length).toBe(6);
   });
 });
