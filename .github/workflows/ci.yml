@@ -34,11 +34,11 @@ jobs:
           bun-version: 1.4.3
       - run: bun install --ignore-scripts --frozen-lockfile
       - name: Typecheck
-        run: bun x --bun tsc --noEmit -p .
+        run: bun x --no-install --bun tsc --noEmit -p .
       - name: Lint
         run: bun x --bun biome check . --error-on-warnings
       - name: Tests (unit, injection, render fixtures)
-        run: bun x --bun vitest run
+        run: bun x --no-install --bun vitest run
 
   tools:
     name: Tools MCP server
@@ -56,11 +56,11 @@ jobs:
           bun-version: 1.4.3
       - run: bun install --ignore-scripts --frozen-lockfile
       - name: Typecheck
-        run: bun x --bun tsc --noEmit -p .
+        run: bun x --no-install --bun tsc --noEmit -p .
       - name: Lint
         run: bun x --bun biome check . --error-on-warnings
       - name: Tests (annotations, admin token)
-        run: bun x --bun vitest run
+        run: bun x --no-install --bun vitest run
 
   image:
     name: Production image
