@@ -1,3 +1,4 @@
+// brand/icon.svg, icon-tile.svg and icon-full.svg are delivered byte for byte from flisk-sh/flisk-emoji (consumers.json): do not edit them here.
 // Renders brand/*.svg into the icons and the social card, and writes them into src/assets.generated.ts. Run it after
 // changing a source SVG:
 //   bun run icons
@@ -48,8 +49,8 @@ const files: Record<string, Uint8Array> = {
   'favicon.ico': ico([16, 32, 48].map((size) => ({ size, data: render('icon.svg', size) }))),
   'icon.svg': readFileSync(brand('icon.svg')),
   'apple-touch-icon.png': render('icon-full.svg', 180),
-  'icon-192.png': render('icon.svg', 192),
-  'icon-512.png': render('icon.svg', 512),
+  'icon-192.png': render('icon-tile.svg', 192),
+  'icon-512.png': render('icon-tile.svg', 512),
   'icon-maskable-512.png': render('icon-full.svg', 512),
   'og.png': render('og.svg', 1200),
 };
