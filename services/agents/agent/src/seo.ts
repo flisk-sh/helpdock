@@ -19,7 +19,7 @@ export const SITE = {
 export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string);
 
-/** The files the head and the manifest link to, from assets.generated.ts (`bun run icons`). */
+/** The files the head and the manifest link to, from icons.generated.ts (delivered by flisk-sh/flisk-emoji). */
 export const ICONS = {
   ico: 'favicon.ico',
   svg: 'icon.svg',
