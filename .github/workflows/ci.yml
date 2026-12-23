@@ -62,6 +62,20 @@ jobs:
       - name: Tests (annotations, admin token)
         run: bun x --no-install --bun vitest run
 
+  paused:
+    name: Paused page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.3
+      - name: Tests (helpdock.flisk.si answers 503 with Flisk Sans)
+        run: bun test paused
+
   image:
     name: Production image
     runs-on: ubuntu-latest
