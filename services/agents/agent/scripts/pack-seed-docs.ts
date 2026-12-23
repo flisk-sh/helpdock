@@ -7,7 +7,7 @@ const dir = join(import.meta.dirname, '..', 'seed-docs');
 const pages = Object.fromEntries(
   readdirSync(dir)
     .filter((f) => f.endsWith('.md'))
-    .sort()
+    .sort((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0))
     .map((f) => [f, readFileSync(join(dir, f), 'utf8')]),
 );
 writeFileSync(
