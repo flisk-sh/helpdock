@@ -5,12 +5,12 @@
     "": {
       "name": "helpdock",
       "devDependencies": {
-        "@flisk-sh/flisk": "^1.4.79",
+        "@flisk-sh/flisk": "^1.4.86",
       },
     },
   },
   "packages": {
-    "@flisk-sh/flisk": ["@flisk-sh/flisk@1.4.79", "", { "dependencies": { "commander": "^15.0.0" }, "bin": { "flisk": "cli/bin/flisk.js" } }, "sha512-v3TfEL5IH1gYcpbGMWJpopa7X46H+rVBwIEPTq6RSfw6KxPzlm2FJHKeEGDfOyxw+ltjXfLo9eryS1Q+cl89mw=="],
+    "@flisk-sh/flisk": ["@flisk-sh/flisk@1.4.86", "", { "dependencies": { "commander": "^15.0.0" }, "bin": { "flisk": "cli/bin/flisk.js" } }, "sha512-KT9Wawi0cKv66apE46xRvj9tI1Oqexkyf5E4mmiV1VSRdSlqPQqwpVhJm5kVctTosojJ+daAtGdXncvDq7kziA=="],
 
     "commander": ["commander@15.0.0", "", {}, "sha512-z67u4ZhzCL/Tydu1lJARtEZYWbWaN7oYLHbsuzocr6y4N6WZAagG3RQ4FW61V1/0+jImpj293XfrcYnd1qxtPg=="],
   }
