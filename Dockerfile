@@ -7,7 +7,7 @@
 #   migrate   node migrator/.../prisma migrate deploy  on its own, for a host that runs it before each deploy
 #   bun src/index.ts                                   the agent alone (page, /turn, /search, /docs)
 
-FROM oven/bun:1.2-slim AS bun
+FROM oven/bun:1.5-slim AS bun
 
 FROM node:22-slim AS build
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
