@@ -83,7 +83,13 @@
     "shared-files": "report",
     "third-party-hosts": "report",
     "shared-legal-pages": "report",
-    "crawl-loop": "report"
+    "crawl-loop": "report",
+    "said-untested": "report",
+    "browser-tests-run": "report",
+    "redundant-npm-install": "report",
+    "file-url-path": "report",
+    "path-outside": "report",
+    "unread-page": "report"
   },
   "status": "experimental",
   "owner": "@odykyi",
