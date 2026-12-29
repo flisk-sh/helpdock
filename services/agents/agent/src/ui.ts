@@ -314,7 +314,7 @@ ${head(SITE_BASE, { path: '', title: `${SITE.name}: ${SITE.tagline}`, descriptio
       <div class="from mono"><s>github.com</s>/vercel/next.js</div>
       <div class="to"><a class="mono" id="tryurl" href="/vercel/next.js/"><b data-host>helpdock.flisk.si</b>/vercel/next.js</a><button class="ghost" id="copytry" type="button">Copy</button></div>
     </div>
-    <form class="open" id="open"><div class="row"><input class="field mono" id="repo" autocomplete="off" spellcheck="false" placeholder="github.com/owner/repo" aria-label="GitHub repository"><button class="btn">Open help center</button></div><div class="err" id="err"></div></form>
+    <form class="open" id="open"><div class="row"><input class="field mono" id="repo" autofocus autocomplete="off" spellcheck="false" placeholder="github.com/owner/repo" aria-label="GitHub repository"><button class="btn">Open help center</button></div><div class="err" id="err"></div></form>
     <p class="reassure"><b>●</b> Free · Indexed in seconds · Nothing stored about you</p>
     <p class="works"><span>Answers in your browser, and in</span>${CLIENTS.map(([n, c]) => `<b style="--d:${c}"><i></i>${n}</b>`).join('')}</p>
     ${SAMPLE}
