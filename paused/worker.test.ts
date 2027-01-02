@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import worker, { BACK_ON, TARGET } from "./worker.js";
+import worker, { TARGET } from "./worker.js";
 
 const call = (path: string, method = "GET") =>
 	worker.fetch(new Request(`https://helpdock.flisk.si${path}`, { method }));
@@ -9,10 +9,10 @@ describe("paused Helpdock", () => {
 		for (const path of ["/", "/flisk-sh/flisk/tree/main/docs/", "/docs"]) {
 			const res = await call(path);
 			expect(res.status).toBe(503);
-			expect(res.headers.get("retry-after")).toContain("01 Jan 2027");
+			expect(res.headers.get("retry-after")).toBe("86400");
 			expect(res.headers.get("content-type")).toContain("text/html");
 			const html = await res.text();
-			expect(html).toContain(`<h1>Helpdock is resting until ${BACK_ON}</h1>`);
+			expect(html).toContain(`<h1>Helpdock is resting</h1>`);
 			expect(html).toContain(`href="${TARGET}"`);
 			expect(html).toContain("width=device-width");
 		}
@@ -23,9 +23,9 @@ describe("paused Helpdock", () => {
 		for (const path of ["/mcp", "/answer"]) {
 			const res = await call(path, "POST");
 			expect(res.status).toBe(503);
-			expect(res.headers.get("retry-after")).toContain("01 Jan 2027");
+			expect(res.headers.get("retry-after")).toBe("86400");
 			expect(res.headers.get("content-type")).toContain("application/json");
-			expect((await res.json()).error).toBe(`Helpdock is paused until ${BACK_ON}.`);
+			expect((await res.json()).error).toBe("Helpdock is paused.");
 		}
 	});
 
@@ -50,7 +50,7 @@ describe("paused Helpdock", () => {
 		for (const path of ["/", "/docs", "/flisk-sh/flisk/tree/main/docs/"]) {
 			const res = await call(path);
 			expect(res.status).toBe(503);
-			expect(res.headers.get("retry-after")).toBe("Fri, 01 Jan 2027 00:00:00 GMT");
+			expect(res.headers.get("retry-after")).toBe("86400");
 			const html = await res.text();
 			expect(html).toContain(link);
 			expect(html.indexOf(link)).toBeLessThan(html.indexOf("<style>"));
